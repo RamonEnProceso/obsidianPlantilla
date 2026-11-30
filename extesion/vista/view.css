@@ -1,0 +1,110 @@
+/* ===== Cabecera / barra de progreso ===== */
+:root{
+  --colorNivel: #B10D32;
+  --barraProgreso: #1ae87e;
+  --colorRegularizada: #FFC800;
+}
+
+.carrera-progreso {
+  margin-bottom: 1.2em;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--background-secondary);
+}
+.carrera-titulo { font-size: 1.25em; font-weight: 700; }
+.carrera-barra {
+  position: relative;
+  height: 26px;
+  border-radius: 13px;
+  background: var(--background-modifier-border);
+  overflow: hidden;
+  margin: 10px 0 6px;
+}
+.carrera-relleno {
+  height: 100%;
+  background: var(--barraProgreso);
+  transition: width 0.4s;
+}
+.carrera-pct {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85em;
+  color: #fff;
+  text-shadow: 0 0 3px rgba(0, 0, 0, 0.8);
+}
+.carrera-sub { color: var(--text-muted); font-size: 0.9em; }
+
+/* ===== Planificador ===== */
+.carrera-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+.carrera-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.carrera-nivel {
+  background: var(--colorNivel);
+  color: #fff;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.8em;
+  padding: 6px 4px;
+  border-radius: 6px;
+}
+.carrera-card {
+  position: relative;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  padding: 5px 6px;
+  font-size: 0.72em;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.carrera-card.ok {
+  background: rgba(60, 179, 113, 0.18);
+  border-color: rgba(60, 179, 113, 0.6);
+}
+/* Regularizada, pero todavía faltan correlativas aprobadas */
+.carrera-card.reg {
+  background: #ffc8008c;
+  border-color: var(--colorRegularizada);
+}
+/* Regularizada y con todas las correlativas aprobadas: ya se puede rendir */
+.carrera-card.rendir {
+  background: #ffc80033;
+  border-color:  var(--colorRegularizada);
+}
+.carrera-card:hover { z-index: 20; }
+.carrera-nombre { font-weight: 600; }
+.carrera-id {
+  opacity: 0.4;
+  font-size: 0.9em;
+}
+
+/* ===== Tooltip de correlativas ===== */
+.carrera-tip {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 4px;
+  min-width: 170px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  font-weight: 400;
+  overflow-wrap: normal;
+}
+.carrera-card.der .carrera-tip { left: auto; right: 0; }
+.carrera-card:hover .carrera-tip { display: block; }
